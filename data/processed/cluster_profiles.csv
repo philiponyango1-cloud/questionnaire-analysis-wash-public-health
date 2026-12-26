@@ -1,0 +1,4 @@
+cluster_label,q13_fetch_time,q15_supply_days,q37_facility_time,service_sat_index,total_illnesses,has_insurance,Household_Count
+Cluster 1: High-Vulnerability WASH Deficit,33.0,3.81,35.08,2.57,0.89,0.0,244
+Cluster 2: Moderate-Access Transitional,29.59,3.69,32.41,2.63,0.69,1.0,118
+Cluster 3: High-Access Resilient,6.98,6.33,15.79,3.58,0.62,0.84,138
