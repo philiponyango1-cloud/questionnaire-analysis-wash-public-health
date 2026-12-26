@@ -17,7 +17,7 @@ jobs:
           python-version: '3.11'
       - name: Organize folders and install dependencies
         run: |
-          mkdir -p config src data/raw data/processed reports/figures
+          mkdir -p config src data/raw data/processed reports/figures generated
           mv -f *.xlsx config/ 2>/dev/null || true
           mv -f *.py src/ 2>/dev/null || true
           rm -f portfolio_card_snippet.html
@@ -25,9 +25,15 @@ jobs:
       - name: Execute analysis and generate report
         run: |
           python src/01_generate_50q_survey.py
+          cp -f generated/*.csv data/raw/ 2>/dev/null || true
           python src/02_analyze_50q_survey.py
+          cp -f generated/*clean*.csv data/processed/ 2>/dev/null || true
+          cp -f generated/*.md reports/ 2>/dev/null || true
           python src/03_visualize_50q.py
+          cp -f generated/*.png reports/figures/ 2>/dev/null || true
           python src/04_build_html_report.py
+          cp -f generated/*.html reports/ 2>/dev/null || true
+          rm -rf generated
       - name: Commit generated data, charts, and HTML report
         run: |
           git config user.name "github-actions[bot]"
